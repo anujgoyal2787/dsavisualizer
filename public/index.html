@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Buddy & Visualizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- Highlight.js for code formatting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Visualizer Area -->
+        <main class="visualizer-pane">
+            <header class="pane-header">
+                <div class="header-title">
+                    <h1>Ultimate DSA Visualizer</h1>
+                    <p class="subtitle">Step-by-step interactive learning with 10 algorithms!</p>
+                </div>
+                
+                <div class="controls-panel">
+                    <div class="control-group">
+                        <label>Select Operation</label>
+                        <select id="algo-select">
+                            <option value="array-search">Array: Linear Search</option>
+                            <option value="array-insert">Array: Insert Element</option>
+                            <option value="array-delete">Array: Delete Element</option>
+                            <option value="array-reverse">Array: Reverse (2 Pointers)</option>
+                            <option value="array-max">Array: Find Max Element</option>
+                            <option value="sort-bubble">Sorting: Bubble Sort</option>
+                            <option value="sort-selection">Sorting: Selection Sort</option>
+                            <option value="search-binary">Searching: Binary Search</option>
+                            <option value="string-palindrome">Strings: Palindrome Check</option>
+                            <option value="hash-insert">Hashing: Set Insert</option>
+                            <option value="hash-search">Hashing: Set Search</option>
+                            <option value="hash-delete">Hashing: Set Delete</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group" id="input-data-group">
+                        <label id="input-data-label">Input Data (comma separated)</label>
+                        <input type="text" id="input-data" value="12, 34, 56, 78, 89" placeholder="e.g. 10, 20, 30">
+                    </div>
+
+                    <div class="control-group" id="input-target-group">
+                        <label id="input-target-label">Target / Value</label>
+                        <input type="text" id="input-target" value="78" placeholder="e.g. 78">
+                    </div>
+                    
+                    <div class="control-group" id="input-index-group" style="display: none;">
+                        <label>Index Position</label>
+                        <input type="number" id="input-index" value="2" placeholder="e.g. 2">
+                    </div>
+
+                    <div class="control-actions">
+                        <button id="btn-start" class="btn primary">Start</button>
+                        <button id="btn-next" class="btn warning" disabled>Next Step ➔</button>
+                        <button id="btn-reset" class="btn secondary">Reset</button>
+                    </div>
+                </div>
+            </header>
+            
+            <div id="canvas-container" class="canvas-container">
+                <!-- Visualizations will be injected here -->
+            </div>
+            
+            <div class="explanation-box">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="tab-live">🔴 Live Steps</button>
+                    <button class="tab-btn" data-tab="tab-theory">📖 Full Theory</button>
+                </div>
+                <div class="tabs-content">
+                    <div id="tab-live" class="tab-pane active">
+                        <div id="step-description">
+                            <h3>Teacher's Note</h3>
+                            <p>Select an operation from the dropdown, fill the inputs, and click Start.</p>
+                        </div>
+                    </div>
+                    <div id="tab-theory" class="tab-pane markdown-body">
+                        <!-- Theory content will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/js/visualizer.js"></script>
+</body>
+</html>
